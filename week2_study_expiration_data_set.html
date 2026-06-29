@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>📖 John Week 2 – Study & Test (140Q)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f7f5f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+        #app {
+            max-width: 480px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            padding: 24px 20px 32px;
+            position: relative;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e2b3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .subhead {
+            color: #6b7a8a;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eae6df;
+            padding-bottom: 16px;
+        }
+        .progress-badge {
+            background: #eef1f5;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e2b3a;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .question-box {
+            background: #faf9f7;
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            border: 1px solid #ece8e1;
+        }
+        .verse-ref {
+            font-size: 13px;
+            color: #8a7a66;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        .q-text {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #1a232e;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 18px 0 16px;
+        }
+        .opt-btn {
+            background: white;
+            border: 1.5px solid #dfd9d0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 16px;
+            text-align: left;
+            color: #1e2b3a;
+            transition: all 0.1s;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .opt-btn:active { transform: scale(0.98); background: #f3f0ea; }
+        .opt-btn.selected {
+            border-color: #3b6e9c;
+            background: #eaf1fa;
+        }
+        .opt-btn.correct-reveal {
+            border-color: #2b7a4b;
+            background: #e6f3ec;
+        }
+        .opt-btn.wrong-reveal {
+            border-color: #b13e3e;
+            background: #f8eaea;
+        }
+        .opt-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .opt-letter {
+            font-weight: 600;
+            color: #6b7a8a;
+            width: 22px;
+        }
+        .action-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 6px 0 14px;
+        }
+        .btn {
+            background: #eef1f5;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 22px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e2b3a;
+            cursor: pointer;
+            transition: 0.1s;
+            flex: 1 1 auto;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .btn:active { transform: scale(0.96); opacity: 0.8; }
+        .btn-primary { background: #1e2b3a; color: white; }
+        .btn-success { background: #2b7a4b; color: white; }
+        .btn-outline { background: transparent; border: 1.5px solid #1e2b3a; }
+        .btn-danger { background: #b13e3e; color: white; }
+        .btn-warning { background: #d49b3b; color: white; }
+        .btn:disabled {
+            opacity: 0.4;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+        .info-box {
+            background: #f3f1ed;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 16px 0 10px;
+            font-size: 15px;
+            color: #2f3d4e;
+        }
+        .score-highlight {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e2b3a;
+        }
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .mt-2 { margin-top: 16px; }
+        .mb-1 { margin-bottom: 8px; }
+        .text-center { text-align: center; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .stat-card {
+            background: #f7f5f0;
+            border-radius: 16px;
+            padding: 12px 6px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e2b3a;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #6b7a8a;
+            margin-top: 2px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 360px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .modal-box h3 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        .modal-box p {
+            color: #6b7a8a;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+        .modal-box .btn {
+            width: 100%;
+            padding: 14px;
+        }
+        .test-result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .test-result-item.correct { color: #2b7a4b; }
+        .test-result-item.wrong { color: #b13e3e; }
+
+        .home-btn-small {
+            background: transparent;
+            border: 1.5px solid #dfd9d0;
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #6b7a8a;
+            cursor: pointer;
+        }
+        .home-btn-small:active { transform: scale(0.95); }
+
+        .reset-btn {
+            background: transparent;
+            border: 1.5px solid #b13e3e;
+            color: #b13e3e;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 12px;
+            width: 100%;
+        }
+        .reset-btn:active { transform: scale(0.95); background: #f8eaea; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="mainView">
+        <h1>📖 John · Week 2</h1>
+        <div class="subhead">Chapters 1 – 7 &nbsp;·&nbsp; <strong>140 Questions</strong></div>
+
+        <div id="startScreen">
+            <div style="background:#f0efe9; border-radius:24px; padding:32px 20px; text-align:center; margin:12px 0 20px;">
+                <div style="font-size:48px; margin-bottom:8px;">📜</div>
+                <p style="font-size:17px; color:#2f3d4e; font-weight:500;">Study &amp; self-test mode</p>
+                <p style="font-size:14px; color:#6b7a8a; margin-top:6px;">140 questions · track wrong answers</p>
+            </div>
+            <button class="btn btn-primary" style="width:100%; padding:16px;" id="startStudyBtn">▶ &nbsp;Start Study (140)</button>
+            <button class="btn btn-warning" style="width:100%; margin-top:10px; padding:16px;" id="startTestBtn">🎯 &nbsp;Self‑Test (10)</button>
+            <div style="margin-top:20px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-outline" style="flex:1;" id="resumeWrongBtn">🔄 Wrong only</button>
+                <button class="btn btn-outline" style="flex:1;" id="fullRetryBtn">🔁 Full retry</button>
+            </div>
+            <div id="progressSummary" style="margin-top:18px; font-size:14px; color:#4a5a6a; background:#f3f1ed; border-radius:16px; padding:12px 16px;">
+                Loading progress…
+            </div>
+            <button class="reset-btn" id="resetBtn">🗑️ Reset All Progress</button>
+        </div>
+
+        <div id="questionView" class="hidden">
+            <div class="flex-row">
+                <span class="progress-badge" id="qProgress">1 / 140</span>
+                <span style="font-size:13px; color:#6b7a8a;" id="modeLabel">Study</span>
+                <button class="home-btn-small" id="homeBtnQuestion">🏠 Home</button>
+            </div>
+            <div class="question-box">
+                <div class="verse-ref" id="verseRef">John 1:1</div>
+                <div class="q-text" id="qText">Loading question…</div>
+            </div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="action-row" id="actionRow"></div>
+
+            <div id="feedbackArea" style="font-size:15px; min-height:28px; margin:2px 0 6px; font-weight:500;"></div>
+
+            <div id="finishPanel" class="hidden" style="margin-top:12px;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="testModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3>🎯 Self-Test</h3>
+        <p>10 random questions from Chapters 1–7</p>
+        <button class="btn btn-primary" id="testStartBtn">Start Test</button>
+        <button class="btn btn-outline" id="testCancelBtn" style="margin-top:8px;">Cancel</button>
+    </div>
+</div>
+
+<script>
+    // ==============================================================
+    // 🔒 만료일 설정 (2026-09-29 이후에는 실행 차단)
+    // ==============================================================
+    (function() {
+        const EXPIRY_DATE = '2026-09-29'; // ⚠️ 이 날짜 이후에는 실행되지 않음
+
+        const today = new Date();
+        const expiry = new Date(EXPIRY_DATE);
+        today.setHours(0, 0, 0, 0);
+        expiry.setHours(0, 0, 0, 0);
+
+        if (today > expiry) {
+            document.body.innerHTML = `
+                <div style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                    background: #f7f5f0;
+                    padding: 20px;
+                    text-align: center;
+                ">
+                    <div style="
+                        max-width: 400px;
+                        background: white;
+                        border-radius: 32px;
+                        padding: 40px 24px;
+                        box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+                    ">
+                        <div style="font-size: 64px; margin-bottom: 16px;">⏰</div>
+                        <h2 style="font-size: 24px; color: #1e2b3a; margin-bottom: 8px;">Study Period Ended</h2>
+                        <p style="font-size: 16px; color: #6b7a8a; line-height: 1.5;">
+                            The 2026 Summer Bible Study program is no longer active.<br><br>
+                            Please contact your leader for the next session.
+                        </p>
+                        <div style="
+                            margin-top: 20px;
+                            padding: 12px;
+                            background: #f3f1ed;
+                            border-radius: 12px;
+                            font-size: 13px;
+                            color: #8a7a66;
+                        ">
+                            Expired on: ${EXPIRY_DATE}
+                        </div>
+                    </div>
+                </div>
+            `;
+            throw new Error('App expired');
+        }
+    })();
+
+    // ==============================================================
+    // DATA (Week 2 – FULL 140 questions, chapters 1–7)
+    // ==============================================================
+    const WEEK2_DATA = {
+        "chapters": [
+            {
+                "chapter": 1,
+                "questions": [
+                    { "id": 2, "verse": "Jn 1:1", "question": "What was the Word?", "options": ["God", "Wisdom", "The good news", "Repent, for the kingdom is near"], "answer": 0 },
+                    { "id": 8, "verse": "Jn 1:6", "question": "What man was sent from God?", "options": ["Jesus", "Peter", "John", "Abraham"], "answer": 2 },
+                    { "id": 13, "verse": "Jn 1:11", "question": "To what did he come?", "options": ["The world", "That which was his own", "Those who would believe in him", "Those who see the light"], "answer": 1 },
+                    { "id": 17, "verse": "Jn 1:14", "question": "What did the Word become?", "options": ["A baby", "Flesh", "A son of man", "The light of the world"], "answer": 1 },
+                    { "id": 21, "verse": "Jn 1:15", "question": "Who said, 'He who comes after me has surpassed me'?", "options": ["David", "Simon Peter", "Isaiah", "John the Baptist"], "answer": 3 },
+                    { "id": 26, "verse": "Jn 1:17", "question": "As the law came through Moses, what came through Jesus Christ?", "options": ["Righteousness and justice", "Glory and holiness", "Grace and truth", "Light and life"], "answer": 2 },
+                    { "id": 30, "verse": "Jn 1:19", "question": "Who did the Jewish leaders send to ask John who he was?", "options": ["Servants and messengers", "Priests and Levites", "Centurions and temple guards", "Teachers of the law and Pharisees"], "answer": 1 },
+                    { "id": 35, "verse": "Jn 1:23", "question": "What did John say about who he was, using the words of Isaiah?", "options": ["The one preparing the way before the Son of David", "The voice of one calling in the wilderness", "Elijah who is to come in the days of the Messiah", "The one running before the great king"], "answer": 1 },
+                    { "id": 39, "verse": "Jn 1:26", "question": "With what did John say he baptized?", "options": ["Water", "The Holy Spirit", "Power", "Righteousness and justice"], "answer": 0 },
+                    { "id": 43, "verse": "Jn 1:29", "question": "What did John initially say when he saw Jesus coming to him?", "options": ["Look, the Lamb of God, who takes away the sin of the world", "Look, the one who is below but comes from above", "Look, the Messiah comes to you meek and riding on a colt", "Look, the Lord of glory comes leading his sheep behind him"], "answer": 0 },
+                    { "id": 46, "verse": "Jn 1:32", "question": "What did John see from heaven in regard to Jesus?", "options": ["The heavens open with the heavenly hosts sing his praise", "His garments shine like the sun and an anointing come on him", "He saw the heavens open and Jesus seated at the right hand of the Father", "The Spirit come down from heaven like a dove and remain on him"], "answer": 3 },
+                    { "id": 50, "verse": "Jn 1:34", "question": "What title did John identify Jesus with?", "options": ["Son of David", "Son of Man", "Son of God", "The Servant of the Lord"], "answer": 2 },
+                    { "id": 52, "verse": "Jn 1:37", "question": "What did two of John's disciples do when John said, 'Look, the Lamb of God'?", "options": ["They followed Jesus", "They asked him how he recognized him", "They got into a boat with Jesus", "They asked to be baptized by Jesus"], "answer": 0 },
+                    { "id": 56, "verse": "Jn 1:39", "question": "What hour was it when John's disciple spent the day with Jesus?", "options": ["Fifth", "Seventh", "Tenth", "Twelfth"], "answer": 2 },
+                    { "id": 59, "verse": "Jn 1:41", "question": "What was the first thing Andrew told his brother?", "options": ["We have found the Messiah", "We have found the Prophet, Jesus of Nazareth", "We have found the one Moses spoke about", "We have found the Son of Man"], "answer": 0 },
+                    { "id": 62, "verse": "Jn 1:42", "question": "What name did Jesus give to Simon?", "options": ["Alphaeus", "Justus", "Alnathan", "Cephas"], "answer": 3 },
+                    { "id": 65, "verse": "Jn 1:44", "question": "What town were Peter, Andrew and Philip from?", "options": ["Capernaum", "Gergasa", "Tiberius", "Bethsaida"], "answer": 3 },
+                    { "id": 67, "verse": "Jn 1:45", "question": "How did Philip describe Jesus to Nathanael?", "options": ["The Son of Man spoken of by Daniel the prophet", "The one Moses wrote about in the Law", "The one born in Bethlehem foretold by Micah", "The Suffering Servant of Isaiah"], "answer": 1 },
+                    { "id": 70, "verse": "Jn 1:47", "question": "What did Jesus first say of Nathanael as he approached Jesus?", "options": ["Here is a true Israelite, in whom there is nothing false", "Here is a man who fears God and shuns evil", "Here is a fisherman who will catch people from now on", "Here is Israelite seeking eternal life in truth"], "answer": 0 },
+                    { "id": 73, "verse": "Jn 1:51", "question": "What did Jesus tell Nathanael that he would see?", "options": ["The Spirit descending like a dove", "A bush burning that doesn't burn up", "The Son of Man seated at the right hand of the Father", "Angels ascending and descending on the Son of Man"], "answer": 3 }
+                ]
+            },
+            {
+                "chapter": 2,
+                "questions": [
+                    { "id": 1, "verse": "Jn 2:1", "question": "On what day did the wedding at Cana take place?", "options": ["The first day", "The third day", "The fifth day", "The sixth day"], "answer": 1 },
+                    { "id": 4, "verse": "Jn 2:3", "question": "Who pointed out to Jesus that the wedding had run out of wine?", "options": ["Jesus' mother", "The wedding guests", "The master of the banquet", "Peter"], "answer": 0 },
+                    { "id": 6, "verse": "Jn 2:5", "question": "Who did Mary solicit to help do whatever Jesus told them to do?", "options": ["The master of the banquet", "Jesus' disciples", "The servants", "Some of the guests"], "answer": 2 },
+                    { "id": 9, "verse": "Jn 2:6", "question": "What were the stone water jars used for at the wedding of Cana?", "options": ["Washing the tables", "For washing guests feet as they entered", "For the children to drink", "For the ceremonial washing of the Jews"], "answer": 3 },
+                    { "id": 10, "verse": "Jn 2:7", "question": "What did Jesus tell the servants to put in the water jars at the wedding of Cana?", "options": ["Water", "Dust", "Wine", "Sour grapes"], "answer": 0 },
+                    { "id": 12, "verse": "Jn 2:9", "question": "Who did not know where the water turned to wine had come from?", "options": ["Mary", "Jesus' disciples", "The servants", "The master of the banquet"], "answer": 3 },
+                    { "id": 14, "verse": "Jn 2:9", "question": "After drinking the water that had been turned to wine who did the master of the banquet call aside?", "options": ["Mary and Jesus", "The bridegroom", "The servants", "The bride"], "answer": 1 },
+                    { "id": 16, "verse": "Jn 2:10", "question": "The master of the banquet pointed out to the bridegroom what had done concerning the wine?", "options": ["He had saved the best wine for the bride", "He had saved the best until last", "He had waited until many guests had left before bringing out the better wine", "He had invited the master of the kingdom banquet to his wedding"], "answer": 1 },
+                    { "id": 17, "verse": "Jn 2:11", "question": "How was the turning the water into wine miracle designated in the Fourth Gospel?", "options": ["Jesus' blessing marriage", "Jesus' obedience to his mother", "Jesus' first miraculous sign", "Jesus' coming out for all to see"], "answer": 2 },
+                    { "id": 19, "verse": "Jn 2:12", "question": "After the wedding of Cana, where did Jesus go next?", "options": ["Bethsaida", "Capernaum", "Gergasa", "Caesarea Philippi"], "answer": 1 },
+                    { "id": 20, "verse": "Jn 2:12", "question": "After the wedding at Cana all of the following went with Jesus to Capernaum EXCEPT", "options": ["Jesus' mother", "His brothers", "His disciples", "Mary Magdalene"], "answer": 3 },
+                    { "id": 21, "verse": "Jn 2:13", "question": "When did Jesus go up to Jerusalem and clear the temple courts?", "options": ["Around the Passover", "Around the Day of Atonement", "Around Pentecost", "On the Sabbath"], "answer": 0 },
+                    { "id": 23, "verse": "Jn 2:15", "question": "How did Jesus drive out the animals from the temple courts?", "options": ["He beat a drum and drove them out", "He clapped his hands", "He drove them out with a whip made of cords", "He threw the owners of the animals out and the animals went with them"], "answer": 2 },
+                    { "id": 24, "verse": "Jn 2:16", "question": "To whom did Jesus say, 'Stop turning my Father's house into a market'?", "options": ["Those selling sheep", "Those selling doves", "The money exchangers", "The chief priests"], "answer": 1 },
+                    { "id": 26, "verse": "Jn 2:17", "question": "When Jesus cleared the temple, what Scripture did the disciples remember?", "options": ["You have turned my Father's house into a den of thieves", "Even the heavens of heavens cannot contain you how much less this house", "The temple is holy to the Lord", "Zeal for your house will consume me"], "answer": 3 },
+                    { "id": 28, "verse": "Jn 2:19", "question": "What did Jesus say in response to them asking what sign he would give for the clearing of the temple?", "options": ["Destroy this temple and I will raise it in three days", "Every stone will be thrown down from this temple", "Fairness and righteousness are the marks of my Father's house", "The zeal of the Lord has consumed me"], "answer": 0 },
+                    { "id": 30, "verse": "Jn 2:21", "question": "What temple was Jesus speaking of when he said he would raise it in three days?", "options": ["The temple of Herod", "The temple of this world", "The temple of the image of God", "The temple of his body"], "answer": 3 },
+                    { "id": 31, "verse": "Jn 2:22", "question": "When did the disciples recall Jesus talking about raising the temple in three days?", "options": ["After he was betrayed", "After he was crucified", "After he was raised from the dead", "After he ascended into heaven"], "answer": 2 },
+                    { "id": 33, "verse": "Jn 2:24", "question": "Why would Jesus not entrust himself to the people at Jerusalem around the Passover Festival?", "options": ["He knew his hour had not yet come", "He knew all people", "He wanted them to trust in him", "He knew the chief priests were attempting to arrest him"], "answer": 1 },
+                    { "id": 34, "verse": "Jn 2:25", "question": "What did John note that Jesus knew resulting in his not entrusting himself to people?", "options": ["When repentance would come to Israel", "Who would believe and who would not believe", "What was in each person", "When his time had come"], "answer": 2 }
+                ]
+            },
+            {
+                "chapter": 3,
+                "questions": [
+                    { "id": 1, "verse": "Jn 3:1", "question": "Nicodemus was of what religious sect?", "options": ["Sadducees", "Pharisees", "Zealots", "Herodians"], "answer": 1 },
+                    { "id": 3, "verse": "Jn 3:2", "question": "When did Nicodemus come to Jesus?", "options": ["In the morning", "During the heat of the day", "At sunset", "At night"], "answer": 3 },
+                    { "id": 5, "verse": "Jn 3:2", "question": "What did Nicodemus cite as proving that Jesus was from God?", "options": ["The Law and the Prophets", "He spoke like no one has spoken", "The signs which he did", "He taught with authority and not as the scribes"], "answer": 2 },
+                    { "id": 7, "verse": "Jn 3:3", "question": "What prerequisite did Jesus say was needed in order to see the kingdom of God?", "options": ["One must be born again", "One must believe on him", "One must do the works of the Father", "One must give all they have to the poor"], "answer": 0 },
+                    { "id": 10, "verse": "Jn 3:5", "question": "Jesus said who alone can enter the kingdom of God?", "options": ["Those born of blood and water", "Those born from above and below", "Those born of God and of man", "Those born of water and the Spirit"], "answer": 3 },
+                    { "id": 12, "verse": "Jn 3:8", "question": "To what does Jesus liken everyone who is born of the Spirit?", "options": ["Snow", "A tree", "Wind", "Mustard seed"], "answer": 2 },
+                    { "id": 14, "verse": "Jn 3:11", "question": "What did Jesus say that they speak about to Nicodemus?", "options": ["That which they have believed", "That which they know", "That which they have heard", "That which they have proclaimed"], "answer": 1 },
+                    { "id": 18, "verse": "Jn 3:9", "question": "How did Jesus identify Nicodemus' role in Israel?", "options": ["Rabbi", "Chief priest", "Teacher", "Judge"], "answer": 2 },
+                    { "id": 22, "verse": "Jn 3:15", "question": "Who did Jesus say would have eternal life?", "options": ["Everyone who does his word", "Everyone who believes in the Son of Man", "Everyone who seeks the Lord while he may be found", "Everyone who was called"], "answer": 1 },
+                    { "id": 24, "verse": "Jn 3:16", "question": "What will not happen to the one believing in God's son?", "options": ["They will not come into darkness", "They will not perish", "They will not lack anything", "They will not be put to shame"], "answer": 1 },
+                    { "id": 26, "verse": "Jn 3:16", "question": "How does one obtain eternal life?", "options": ["By doing the works of the Father", "By obeying the commands of the Father", "By seeking God with all one's heart", "By believing in the one and only Son of God"], "answer": 3 },
+                    { "id": 29, "verse": "Jn 3:18", "question": "What is true of the one not believing in the Son of God?", "options": ["He has not heeded the word of God", "He has rejected the Holy One of God", "He will never be forgiven neither in this world or the world to come", "He stands condemned already"], "answer": 3 },
+                    { "id": 32, "verse": "Jn 3:20", "question": "Who hates the light?", "options": ["Those who love darkness", "Everyone who does evil", "Everyone who does not believe", "Everyone who seeks their own things"], "answer": 2 },
+                    { "id": 35, "verse": "Jn 3:21", "question": "Why will one who lives by the truth come into the light?", "options": ["So that all may come to believe in the one and only Son of God", "So that he may testify of the truth", "So it will be seen that what he has done has been done through God", "So the light may make his works shine like the sun"], "answer": 2 },
+                    { "id": 37, "verse": "Jn 3:23", "question": "Where was John baptizing?", "options": ["At Bethel", "At Aenon", "At Jericho", "At Adam"], "answer": 1 },
+                    { "id": 40, "verse": "Jn 3:25", "question": "What did a certain Jew argue with John's disciples over?", "options": ["Whether it was right to baptize on the Sabbath", "The sacrifice of sheep and goats", "The matter of paying taxes to Caesar", "The matter of ceremonial washing"], "answer": 3 },
+                    { "id": 44, "verse": "Jn 3:28", "question": "What explicit claim did John make concerning himself?", "options": ["He was sent to baptize those who repented", "He was one sent to plow the ground and to plant the seed", "He was to announce the coming of the kingdom", "He was sent ahead of the Christ"], "answer": 3 },
+                    { "id": 48, "verse": "Jn 3:33", "question": "What did John say no one accepts?", "options": ["His authority on earth to forgive sins", "His mercy to heal those who come to him for mercy", "His redemption of his people Israel", "His testimony of what he has seen and heard"], "answer": 3 },
+                    { "id": 52, "verse": "Jn 3:35", "question": "As a result of the Father loving the Son, what has he placed in his hands?", "options": ["A scepter of righteousness", "Strength, power and might", "All things", "The Spirit of God"], "answer": 2 },
+                    { "id": 55, "verse": "Jn 3:36", "question": "What will happen to the one who rejects the Son?", "options": ["He will not see life", "He will pass from life to death", "He will be cast out of the kingdom of God", "God's wrath remains on him"], "answer": 3 }
+                ]
+            },
+            {
+                "chapter": 4,
+                "questions": [
+                    { "id": 2, "verse": "Jn 4:2", "question": "While the Pharisees heard Jesus was baptizing more than John, what in fact was the case?", "options": ["Jesus was in the desert being tempted of Satan", "Actually John had stopped baptizing because he was in prison", "Actually Jesus was not baptizing but his disciples were", "John's disciples themselves had become Jesus' followers"], "answer": 2 },
+                    { "id": 5, "verse": "Jn 4:5", "question": "What was the town called where Jacob gave Joseph a plot of land?", "options": ["Tirzah", "Sychar", "Shiloh", "Bethel"], "answer": 1 },
+                    { "id": 8, "verse": "Jn 4:7", "question": "What time was it when the Samaritan woman came to draw water?", "options": ["In the evening", "At noon", "Just before sun set", "In the morning"], "answer": 1 },
+                    { "id": 11, "verse": "Jn 4:9", "question": "Why did the Samaritan woman ask Jesus how he could ask a drink from her?", "options": ["Because it was improper for men to make such requests of women", "Because she was drawing water only for her family", "Because Jesus was a Jew and she was a Samaritan", "Because it was raining"], "answer": 2 },
+                    { "id": 15, "verse": "Jn 4:12", "question": "After offering the woman of Samaria water, what did the woman ask Jesus?", "options": ["Are you greater than our father Abraham who drank at this well", "Are you greater than John the Baptist who used this water", "Are you greater than our father Jacob who gave us this well", "Are you greater than Joseph who dug this well"], "answer": 2 },
+                    { "id": 18, "verse": "Jn 4:14", "question": "What would the water Jesus would give the woman of Samaria result in?", "options": ["The forgiveness of sins", "A spring of water to eternal life", "The true light shining into the world", "Flowing rivers of righteousness"], "answer": 1 },
+                    { "id": 22, "verse": "Jn 4:17", "question": "When asked about her husband, what did the woman of Samaria say?", "options": ["She was not married", "She had no husband", "He was on a long trip", "He was at home while she drew water"], "answer": 1 },
+                    { "id": 25, "verse": "Jn 4:19", "question": "After Jesus told the woman of Samaria she had five husbands what did she conclude about Jesus?", "options": ["He was the Christ", "He was the Son of David", "He was greater than Jacob who had originally dug the well", "He was a prophet"], "answer": 3 },
+                    { "id": 30, "verse": "Jn 4:22", "question": "Where did salvation come from according to Jesus as he spoke to the Samaritan woman?", "options": ["From out of Jerusalem", "From the mouth of the prophets", "From those chosen by God", "From the Jews"], "answer": 3 },
+                    { "id": 33, "verse": "Jn 4:25", "question": "How did the Samaritan woman describe her understanding of the Messiah?", "options": ["When he comes he will establish peace throughout the land", "When he comes he will explain everything to us", "When he comes he will rule over the house of David forever", "When he comes he will set up justice in the land"], "answer": 1 },
+                    { "id": 36, "verse": "Jn 4:28", "question": "What did the woman leave when she went back into town after talking to Jesus?", "options": ["Her scarf", "Her head covering", "Her water jar", "Her rope for drawing water"], "answer": 2 },
+                    { "id": 39, "verse": "Jn 4:32", "question": "When the disciples urged Jesus to eat food, what was his response?", "options": ["Man does not live by bread alone", "I have food to eat that you know nothing about", "I have drunk from the spring of living water today", "Feed the people coming and afterwards I will eat"], "answer": 1 },
+                    { "id": 42, "verse": "Jn 4:35", "question": "How did Jesus describe the harvest after talking to the Samaritan woman?", "options": ["White", "Full", "Coming", "Ripe"], "answer": 3 },
+                    { "id": 45, "verse": "Jn 4:37", "question": "What saying about the harvest did Jesus quote?", "options": ["One sows and another reaps", "One plants and another waters", "One puts his hand to the plow while another the sickle", "Both sower and reaper will come bringing their sheaves with them"], "answer": 0 },
+                    { "id": 49, "verse": "Jn 4:40", "question": "How many days did Jesus stay in Samaria after being urged by the town's people to stay?", "options": ["One day", "Two days", "Three days", "Four days"], "answer": 1 },
+                    { "id": 52, "verse": "Jn 4:44", "question": "What had Jesus pointed out about a prophet's honor?", "options": ["They have no honor in their own country", "They have no honor if they speak God's word", "They only have honor is they are false prophets", "They have no honor if they show no signs"], "answer": 0 },
+                    { "id": 55, "verse": "Jn 4:46", "question": "When Jesus returned to Cana in Galilee after the Passover, who met him making a request of him about something in Capernaum?", "options": ["A woman with a bleeding problem", "A centurion with a sick servant", "A royal official whose son was sick", "A tax collector with a wife who was paralyzed"], "answer": 2 },
+                    { "id": 58, "verse": "Jn 4:52", "question": "Of what was the boy of the royal official healed by Jesus?", "options": ["Of a demon", "Of his blindness", "Of his leprosy", "Of a high fever"], "answer": 3 },
+                    { "id": 60, "verse": "Jn 4:52", "question": "At what hour did the royal official's son have his fever broken?", "options": ["The fifth hour", "The seventh hour", "The tenth hour", "The twelfth hour"], "answer": 1 },
+                    { "id": 62, "verse": "Jn 4:54", "question": "How is Jesus' healing of the royal official's son with a fever labeled?", "options": ["Jesus' first miracle", "Jesus' second miracle", "Jesus' third miracle", "Jesus' fourth miracle"], "answer": 1 }
+                ]
+            },
+            {
+                "chapter": 5,
+                "questions": [
+                    { "id": 2, "verse": "Jn 5:2", "question": "In which language is the pool called 'Bethesda'?", "options": ["Greek", "Aramaic", "Hebrew", "Latin"], "answer": 1 },
+                    { "id": 5, "verse": "Jn 5:5", "question": "How many years had the invalid been at the pool of Bethesda?", "options": ["Fifty years", "Forty-two years", "Thirty-eight years", "Twenty-nine years"], "answer": 2 },
+                    { "id": 7, "verse": "Jn 5:7", "question": "What was the invalid at the pool of Bethesda's response when Jesus asked him if he wanted to get well?", "options": ["He believed that Jesus could make him well", "He wanted a sign from Jesus to show he was the Son of God", "He had no to help him go to the temple festival", "He had no one to help him into the pool when the waters stirred"], "answer": 3 },
+                    { "id": 10, "verse": "Jn 5:10", "question": "What did the Jewish leaders tell the invalid who was healed by Jesus at the Pool of Bethesda?", "options": ["It was unlawful to carry his mat on the Sabbath", "It was unlawful for him to walk in the temple courts", "He had to put down his mat before entering the temple courts", "He had to wash his hands before he could eat with them"], "answer": 0 },
+                    { "id": 12, "verse": "Jn 5:14", "question": "Where did Jesus later find the invalid man whom he had healed?", "options": ["At the Pool of Bethesda", "By the Sheep Gate", "On the Mount of Olives", "At the temple"], "answer": 3 },
+                    { "id": 15, "verse": "Jn 5:16", "question": "Why did the Jewish leaders begin to persecute Jesus?", "options": ["Because Jesus did not wash his hands before eating the holy bread", "Because Jesus did miracles on the Sabbath", "Because Jesus turned over the tables of the money changers", "Because Jesus said the temple would be destroyed"], "answer": 1 },
+                    { "id": 17, "verse": "Jn 5:18", "question": "When Jesus said that God worked on the Sabbath, what was the response of the Jewish leaders?", "options": ["They tried to trap him in his words", "They tried to arrest him", "They tried all the more to kill him", "They threw him out of the temple courts"], "answer": 2 },
+                    { "id": 20, "verse": "Jn 5:20", "question": "Who loves the Son?", "options": ["Everyone", "Those whom he has called", "The Father", "The man who he healed"], "answer": 2 },
+                    { "id": 23, "verse": "Jn 5:22", "question": "What does the Father not do that the Son does?", "options": ["Evil", "Judges anyone", "Seek and save the lost", "Send rain on both the righteous and the wicked"], "answer": 1 },
+                    { "id": 27, "verse": "Jn 5:24", "question": "What two things does Jesus point out one needs to do in order to attain eternal life and no condemnation?", "options": ["Repent and believe in the Son of God", "Seek for God while he may be found", "Hear Jesus' words and believe on the one who sent him", "Believe that God has raised Jesus from the dead"], "answer": 2 },
+                    { "id": 29, "verse": "Jn 5:26", "question": "What does the Father have in himself?", "options": ["Righteousness", "Glory", "Life", "Wisdom"], "answer": 2 },
+                    { "id": 32, "verse": "Jn 5:28", "question": "Jesus says the time is coming when what will happen to those in their graves?", "options": ["They will turn over in their graves", "They will rise from the dead and be seated on thrones in heaven", "They will hear the voice of the Son of Man and come out", "They will all recognize the Son of Man and pay homage to him"], "answer": 2 },
+                    { "id": 35, "verse": "Jn 5:30", "question": "Who does Jesus seek to please?", "options": ["The righteous", "The one who sent him", "His Father in heaven", "Those who follow him"], "answer": 1 },
+                    { "id": 37, "verse": "Jn 5:31", "question": "Whose testimony about Jesus did Jesus say was not valid if given?", "options": ["Of demons", "Of John", "Of himself", "Of the Jewish leaders"], "answer": 2 },
+                    { "id": 40, "verse": "Jn 5:36", "question": "What testimony is weightier than John's according to Jesus?", "options": ["The work which the Father has given him to finish", "The Scriptures", "Those who will witness his resurrection", "Those whom Jesus has healed and set free of sickness and disease"], "answer": 0 },
+                    { "id": 43, "verse": "Jn 5:39", "question": "What do Jesus opponents do diligently hoping that they will possess eternal life?", "options": ["Keep the traditions of men", "Keep the Sabbath", "Study the Scriptures", "Daily offer sacrifices"], "answer": 2 },
+                    { "id": 46, "verse": "Jn 5:42", "question": "What did Jesus say he knew about his opponents?", "options": ["They followed the traditions of men", "They did not have the love of God in their hearts", "They loved the praise of men", "They hated him because he told them the truth"], "answer": 1 },
+                    { "id": 48, "verse": "Jn 5:44", "question": "What hampered the opponents in their belief in Jesus?", "options": ["They seek their own praise", "They make their own rules of righteousness", "They are not seeking to enter the kingdom of God and stop others from entering", "They make no effort to obtain the praise that comes from God"], "answer": 3 },
+                    { "id": 50, "verse": "Jn 5:46", "question": "Who did Jesus say Moses wrote about?", "options": ["The Son of David", "Jesus", "This evil time", "Those with hearts of stone"], "answer": 1 },
+                    { "id": 51, "verse": "Jn 5:47", "question": "Jesus said his opponents would not believe what he says because they had not believed _______?", "options": ["What Moses wrote", "The signs of the times", "The witness of John", "The signs which he had done"], "answer": 0 }
+                ]
+            },
+            {
+                "chapter": 6,
+                "questions": [
+                    { "id": 1, "verse": "Jn 6:1", "question": "The Sea of Galilee is also called _______", "options": ["Sea of Caesarea", "Sea of Augustus", "Sea of Tiberius", "Sea of Capernaum"], "answer": 2 },
+                    { "id": 4, "verse": "Jn 6:5", "question": "What did Jesus ask to test Philip when he saw the crowds coming?", "options": ["Where shall we buy bread for these people to eat?", "Is there a boat so we can cross the sea?", "What are these people wanting that they follow us to this desolate place?", "How long must I be with you before you believe?"], "answer": 0 },
+                    { "id": 8, "verse": "Jn 6:8", "question": "Who told Jesus about a boy with some barley loaves and some fish?", "options": ["Philip", "Peter", "Thomas", "Andrew"], "answer": 3 },
+                    { "id": 11, "verse": "Jn 6:10", "question": "In the place where Jesus was going to feed the five thousand, what was there plenty?", "options": ["Rocks", "Sand", "Grass", "Seats"], "answer": 2 },
+                    { "id": 13, "verse": "Jn 6:12", "question": "Why did Jesus tell the disciples to gather the pieces after the five thousand had eaten?", "options": ["To feed the poor", "So that they would have enough for their trip", "So that the people in the town could eat too", "So that nothing would be wasted"], "answer": 3 },
+                    { "id": 18, "verse": "Jn 6:18", "question": "All of the following were part of the setting when Jesus came walking on the water EXCEPT", "options": ["There was a strong wind", "The boat began to sink", "It was dark", "They had rowed about 3-4 miles"], "answer": 1 },
+                    { "id": 21, "verse": "Jn 6:20", "question": "What did Jesus say to the disciples as he was walking on the water?", "options": ["Come to me", "O you of little faith", "Be still --and the wind died down", "It is I, don't be afraid"], "answer": 3 },
+                    { "id": 25, "verse": "Jn 6:24", "question": "When the people realized Jesus was not where he had fed them with bread where did they go next traveling in boats?", "options": ["Bethsaida", "Tiberias", "Madala", "Capernaum"], "answer": 3 },
+                    { "id": 28, "verse": "Jn 6:27", "question": "Who gives food that endures to eternal life?", "options": ["The Son of God", "The Son of Man", "The Son of David", "The Christ"], "answer": 1 },
+                    { "id": 31, "verse": "Jn 6:30", "question": "What did the people ask from Jesus so they could believe in him?", "options": ["A miraculous sign", "A demonstration of the power of God", "That he sit upon the throne of David", "That he ascend in the clouds"], "answer": 0 },
+                    { "id": 34, "verse": "Jn 6:32", "question": "What did Jesus correct in the crowd's understanding of manna?", "options": ["Moses didn't give it to them but the Father", "Manna was only temporary", "Moses could do nothing by himself", "Manna was a sign the Moses was the servant of the Lord"], "answer": 0 },
+                    { "id": 38, "verse": "Jn 6:35", "question": "Jesus said, who will never be thirsty?", "options": ["Whoever believes in me", "Whoever drinks my blood", "Whoever takes the cup", "Whoever does the will of the Father"], "answer": 0 },
+                    { "id": 43, "verse": "Jn 6:39", "question": "What is the will of the one who sent Jesus?", "options": ["That Jesus would die for the sins of the world", "That Jesus would lose none of those the Father had given him", "That all the world should be saved", "That they should do the will of the Father"], "answer": 1 },
+                    { "id": 47, "verse": "Jn 6:42", "question": "What objection did the Jews make about Jesus saying he was the bread that came down from heaven?", "options": ["How could he say he came down from heaven when they knew his parents", "How could he say he was the bread of heaven when Moses gave it to Israel", "How could he say he was from heaven when he walked upon the earth", "How could he say he was bread from heaven as it made no sense"], "answer": 0 },
+                    { "id": 51, "verse": "Jn 6:45", "question": "Who did Jesus say comes to him?", "options": ["Everyone who believes", "Everyone who listens to and learns from the Father", "Everyone who eats my flesh and drinks my blood", "Everyone who the Spirit gives life to"], "answer": 1 },
+                    { "id": 55, "verse": "Jn 6:50", "question": "Which person will not die?", "options": ["One who hears my words and does them", "One who eats the bread come down from heaven", "One who eats my flesh and drinks my blood", "One who believes that the Father has sent me"], "answer": 1 },
+                    { "id": 60, "verse": "Jn 6:58", "question": "Jesus notes that the forefathers ate the manna and what resulted?", "options": ["They lived for forty years in the desert", "They rebelled against the Lord", "They preferred the leeks and melons of Egypt", "They died"], "answer": 3 },
+                    { "id": 64, "verse": "Jn 6:63", "question": "What did Jesus claim his words were?", "options": ["Spirit and life", "Truth and life", "Holy, righteous and true", "The way and the life"], "answer": 0 },
+                    { "id": 69, "verse": "Jn 6:68", "question": "Who answered Jesus, 'Lord, to whom shall we go?'", "options": ["John", "Thomas", "Peter", "Matthew"], "answer": 2 },
+                    { "id": 74, "verse": "Jn 6:71", "question": "Who would betray Jesus?", "options": ["Judas", "Simon", "Matthew", "Thomas"], "answer": 0 }
+                ]
+            },
+            {
+                "chapter": 7,
+                "questions": [
+                    { "id": 2, "verse": "Jn 7:2", "question": "When did Jesus' brothers tell him he should go to Judea?", "options": ["At the Passover", "At the Day of Atonement", "At Pentecost", "At the Feast of Tabernacles"], "answer": 3 },
+                    { "id": 6, "verse": "Jn 7:6", "question": "Why did Jesus not take the advice of his brothers?", "options": ["They had in mind the things of humans not the things of God", "They were jealous of him", "The Father who sent him had not directed him to Jerusalem yet", "The right time for him had not yet come"], "answer": 3 },
+                    { "id": 9, "verse": "Jn 7:10", "question": "When did Jesus go up to Jerusalem for the Feast of Tabernacles?", "options": ["After three days", "After the Sabbath", "After he taught in the synagogue at Capernaum", "After his brothers had gone up"], "answer": 3 },
+                    { "id": 11, "verse": "Jn 7:11", "question": "At the Feast of Tabernacles, who was asking 'Where is that man'?", "options": ["The high priest", "The Pharisees", "The Jews", "The governor Pilate"], "answer": 2 },
+                    { "id": 13, "verse": "Jn 7:13", "question": "In Jerusalem, why would no one say anything publically about Jesus?", "options": ["Because of the fear of the Jews", "Because they did not understand", "Because they had little faith", "Because he would not do any miracles there"], "answer": 0 },
+                    { "id": 16, "verse": "Jn 7:16", "question": "Where did Jesus claim he got his teaching?", "options": ["From the one who sent him", "From the Father in heaven", "From the Scriptures", "From the Spirit which gives wisdom"], "answer": 0 },
+                    { "id": 18, "verse": "Jn 7:18", "question": "Who did Jesus say was a person of truth?", "options": ["The one who obeys the word of God in all things", "The one who does not seek his own things but the things of God", "The one who works for the honor of the one who sent him", "The one hears and does the will of his Father in heaven"], "answer": 2 },
+                    { "id": 21, "verse": "Jn 7:23", "question": "What will the Jews do on the Sabbath in order not to break the law of Moses?", "options": ["Offer up a sacrifice", "Not enter the courts of the temple", "Circumcise a child", "Wash dishes"], "answer": 2 },
+                    { "id": 23, "verse": "Jn 7:24", "question": "Jesus exposed the fallacy of their judging him for making a man whole on the Sabbath saying they were judging by _______", "options": ["Human traditions", "Mere appearances", "According to their own minds", "Unrighteous judgments"], "answer": 1 },
+                    { "id": 26, "verse": "Jn 7:27", "question": "What did the people think about the Christ and when he would come?", "options": ["No one will know where he is from", "He will be from the town of Bethlehem not Nazareth", "He will throw off the yoke of the Romans", "He will free us"], "answer": 0 },
+                    { "id": 29, "verse": "Jn 7:30", "question": "Why could no one lay a hand on Jesus?", "options": ["Because he was protected by his Father in heaven", "Because he left the temple courts", "They were unable to arrest him because of the crowds", "Because his time had not yet come"], "answer": 3 },
+                    { "id": 31, "verse": "Jn 7:31", "question": "What did those who put their faith in Jesus in the temple courts say to themselves?", "options": ["When Christ comes, will he do more miraculous sings that this man?", "When Christ comes, will he not heal the sick and raise the dead?", "Has not this one fulfilled the Scriptures?", "Will the Christ teach with greater authority than this one when he comes?"], "answer": 0 },
+                    { "id": 33, "verse": "Jn 7:33", "question": "After being here a little while, where did Jesus say he would go?", "options": ["To his Father in heaven", "To his home above", "To a new Jerusalem descending from above", "To the one who sent him"], "answer": 3 },
+                    { "id": 35, "verse": "Jn 7:37", "question": "What did Jesus say on the last and greatest day of the Feast of Tabernacles?", "options": ["If you repent and believe you will have eternal life", "If anyone is thirsty, let him come to me and drink", "Come unto me all you who labor and are burdened", "There is coming a time when you will see me no more"], "answer": 1 },
+                    { "id": 38, "verse": "Jn 7:39", "question": "Why had the Spirit not been given up to the time of the Feast of Tabernacles when Jesus was in the temple courts?", "options": ["He had not yet been crucified", "He had not yet risen from the dead", "Pentecost had not yet come", "He had not yet been glorified"], "answer": 3 },
+                    { "id": 40, "verse": "Jn 7:41", "question": "After some concluded that Jesus was the prophet, what rationale did some give on why Jesus could not be the Christ?", "options": ["He was from Galilee", "He was the son of a carpenter", "He was not trained in the Scriptures", "He was not on the throne of David"], "answer": 0 },
+                    { "id": 43, "verse": "Jn 7:48", "question": "What argument did the Pharisees use on the temple guards when they came back saying they had not arrested Jesus?", "options": ["You too are as foolish as he is", "How can this be, has a demon possessed you", "Has any of the rulers or Pharisees believed in him?", "He has defiled the temple and you have done nothing?"], "answer": 2 },
+                    { "id": 44, "verse": "Jn 7:49", "question": "What did the Pharisees say about the mob prompted by the fact that the temple guard did not arrest Jesus?", "options": ["This mob believes in anything", "This mob follows anyone who feeds them", "This mob is easy persuaded", "This mob knows nothing of the law"], "answer": 3 },
+                    { "id": 46, "verse": "Jn 7:52", "question": "Where did the Pharisees say a prophet did not come from?", "options": ["Jezreel", "Samaria", "Decapolis", "Galilee"], "answer": 3 },
+                    { "id": 47, "verse": "Jn 7:51", "question": "Who said 'Does our law condemn anyone without first hearing him'?", "options": ["Caiaphas", "Joseph of Arimathea", "Nicodemus", "Pilate"], "answer": 2 }
+                ]
+            }
+        ]
+    };
+
+    let allQuestions = [];
+    WEEK2_DATA.chapters.forEach(ch => {
+        ch.questions.forEach(q => {
+            allQuestions.push({
+                ...q,
+                chapter: ch.chapter
+            });
+        });
+    });
+    const TOTAL = allQuestions.length; // 140
+    const TEST_COUNT = 10;
+
+    // ==============================================================
+    // STATE
+    // ==============================================================
+    let state = {
+        mode: 'study',
+        questions: [],
+        currentIndex: 0,
+        wrongIds: [],
+        sessionWrongIds: [],
+        testUserAnswers: [],
+        answeredCheck: false,
+    };
+
+    // ==============================================================
+    // DOM refs
+    // ==============================================================
+    const startScreen = document.getElementById('startScreen');
+    const questionView = document.getElementById('questionView');
+    const startStudyBtn = document.getElementById('startStudyBtn');
+    const startTestBtn = document.getElementById('startTestBtn');
+    const resumeWrongBtn = document.getElementById('resumeWrongBtn');
+    const fullRetryBtn = document.getElementById('fullRetryBtn');
+    const progressSummary = document.getElementById('progressSummary');
+    const qProgress = document.getElementById('qProgress');
+    const modeLabel = document.getElementById('modeLabel');
+    const verseRef = document.getElementById('verseRef');
+    const qText = document.getElementById('qText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const actionRow = document.getElementById('actionRow');
+    const feedbackArea = document.getElementById('feedbackArea');
+    const finishPanel = document.getElementById('finishPanel');
+    const testModal = document.getElementById('testModal');
+    const testStartBtn = document.getElementById('testStartBtn');
+    const testCancelBtn = document.getElementById('testCancelBtn');
+    const homeBtnQuestion = document.getElementById('homeBtnQuestion');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // ==============================================================
+    // Helpers
+    // ==============================================================
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function getQuestionsByIds(ids) {
+        return ids.map(id => allQuestions.find(q => q.id === id)).filter(Boolean);
+    }
+
+    function getWrongIdsFromStorage() {
+        try {
+            const data = JSON.parse(localStorage.getItem('johnWeek2_wrongIds'));
+            return Array.isArray(data) ? data : [];
+        } catch { return []; }
+    }
+
+    function saveWrongIdsToStorage(ids) {
+        localStorage.setItem('johnWeek2_wrongIds', JSON.stringify(ids));
+    }
+
+    function getStudiedIdsFromStorage() {
+        try {
+            const data = JSON.parse(localStorage.getItem('johnWeek2_studiedIds'));
+            return Array.isArray(data) ? data : [];
+        } catch { return []; }
+    }
+
+    function saveStudiedIdsToStorage(ids) {
+        localStorage.setItem('johnWeek2_studiedIds', JSON.stringify(ids));
+    }
+
+    function resetAllProgress() {
+        if (confirm('⚠️ Are you sure you want to reset ALL progress?\n\nThis will delete:\n- All wrong questions\n- All studied history\n\nThis cannot be undone!')) {
+            localStorage.removeItem('johnWeek2_wrongIds');
+            localStorage.removeItem('johnWeek2_studiedIds');
+            state.wrongIds = [];
+            state.sessionWrongIds = [];
+            updateProgressSummary();
+            alert('✅ All progress has been reset!');
+        }
+    }
+
+    function updateProgressSummary() {
+        const wrong = getWrongIdsFromStorage();
+        const studied = getStudiedIdsFromStorage();
+        const done = studied.length;
+        const wrongCount = wrong.length;
+        const displayDone = Math.min(done, TOTAL);
+
+        progressSummary.innerHTML = `
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                <span>📚 Studied: <strong>${displayDone}/${TOTAL}</strong></span>
+                <span>❌ Wrong: <strong>${wrongCount}</strong></span>
+                <span>✅ Correct: <strong>${displayDone - wrongCount}</strong></span>
+            </div>
+            ${wrongCount > 0 ? `<div style="margin-top:6px; color:#b13e3e;">🔁 You have ${wrongCount} wrong question(s) to review.</div>` : ''}
+        `;
+
+        if (wrongCount === 0) {
+            resumeWrongBtn.disabled = true;
+            resumeWrongBtn.style.opacity = '0.4';
+            resumeWrongBtn.style.cursor = 'not-allowed';
+            resumeWrongBtn.title = 'No wrong questions to review';
+        } else {
+            resumeWrongBtn.disabled = false;
+            resumeWrongBtn.style.opacity = '1';
+            resumeWrongBtn.style.cursor = 'pointer';
+            resumeWrongBtn.title = '';
+        }
+    }
+
+    // ==============================================================
+    // Render
+    // ==============================================================
+    function renderQuestion(index) {
+        const qList = state.questions;
+        if (!qList || qList.length === 0 || index >= qList.length) {
+            if (state.mode === 'test') {
+                showTestResults();
+            } else {
+                showFinishScreen();
+            }
+            return;
+        }
+        const q = qList[index];
+        qProgress.textContent = `${index + 1} / ${qList.length}`;
+        verseRef.textContent = q.verse || 'John';
+        qText.textContent = q.question;
+
+        optionsContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerHTML = `<span class="opt-letter">${letters[i]}.</span> ${opt}`;
+            btn.dataset.index = i;
+            if (state.mode === 'test' && state.testUserAnswers[index] !== undefined && state.testUserAnswers[index] !== -1) {
+                if (state.testUserAnswers[index] === i) {
+                    btn.classList.add('selected');
+                }
+                btn.classList.add('disabled');
+            }
+            btn.addEventListener('click', () => {
+                if (state.mode === 'test') {
+                    selectOptionTest(i);
+                } else {
+                    selectOption(i);
+                }
+            });
+            optionsContainer.appendChild(btn);
+        });
+
+        feedbackArea.textContent = '';
+        state.answeredCheck = false;
+        buildActionRow();
+    }
+
+    function selectOption(index) {
+        const btns = document.querySelectorAll('.opt-btn');
+        btns.forEach((b, i) => {
+            b.classList.toggle('selected', i === index);
+        });
+        optionsContainer.dataset.selected = index;
+        feedbackArea.textContent = '';
+    }
+
+    function selectOptionTest(index) {
+        const btns = document.querySelectorAll('.opt-btn');
+        btns.forEach((b, i) => {
+            b.classList.toggle('selected', i === index);
+        });
+        state.testUserAnswers[state.currentIndex] = index;
+        const nextBtn = document.getElementById('nextBtnTest');
+        if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function getSelectedIndex() {
+        const val = optionsContainer.dataset.selected;
+        return parseInt(val, 10);
+    }
+
+    // ==============================================================
+    // Action Row
+    // ==============================================================
+    function buildActionRow() {
+        actionRow.innerHTML = '';
+        if (state.mode === 'test') {
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn btn-primary';
+            nextBtn.id = 'nextBtnTest';
+            nextBtn.textContent = 'Next →';
+            const hasAnswered = state.testUserAnswers[state.currentIndex] !== undefined && state.testUserAnswers[state.currentIndex] !== -1;
+            nextBtn.disabled = !hasAnswered;
+            nextBtn.addEventListener('click', () => {
+                if (state.testUserAnswers[state.currentIndex] === undefined) {
+                    state.testUserAnswers[state.currentIndex] = -1;
+                }
+                if (state.currentIndex + 1 < state.questions.length) {
+                    state.currentIndex++;
+                    renderQuestion(state.currentIndex);
+                } else {
+                    showTestResults();
+                }
+            });
+            actionRow.appendChild(nextBtn);
+        } else {
+            const checkBtn = document.createElement('button');
+            checkBtn.className = 'btn btn-success';
+            checkBtn.id = 'checkBtnStudy';
+            checkBtn.textContent = '✔ Check answer';
+            checkBtn.addEventListener('click', handleCheckAnswer);
+            actionRow.appendChild(checkBtn);
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn btn-outline';
+            nextBtn.id = 'nextBtnStudy';
+            nextBtn.textContent = 'Next →';
+            nextBtn.disabled = true;
+            nextBtn.addEventListener('click', handleNext);
+            actionRow.appendChild(nextBtn);
+        }
+    }
+
+    // ==============================================================
+    // Study / WrongOnly
+    // ==============================================================
+    function handleCheckAnswer() {
+        const qList = state.questions;
+        const idx = state.currentIndex;
+        if (idx >= qList.length) return;
+        const q = qList[idx];
+        const selected = getSelectedIndex();
+        const btns = document.querySelectorAll('.opt-btn');
+
+        let isCorrect = false;
+        if (selected === -1 || selected !== q.answer) {
+            isCorrect = false;
+            if (!state.wrongIds.includes(q.id)) {
+                state.wrongIds.push(q.id);
+            }
+            if (!state.sessionWrongIds.includes(q.id)) {
+                state.sessionWrongIds.push(q.id);
+            }
+            btns.forEach((b, i) => {
+                if (i === q.answer) b.classList.add('correct-reveal');
+                if (i === selected && selected !== q.answer) b.classList.add('wrong-reveal');
+            });
+            feedbackArea.textContent = '❌ Incorrect. The correct answer is highlighted.';
+            feedbackArea.style.color = '#b13e3e';
+        } else {
+            isCorrect = true;
+            state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+            btns.forEach((b, i) => {
+                if (i === q.answer) b.classList.add('correct-reveal');
+            });
+            feedbackArea.textContent = '✅ Correct!';
+            feedbackArea.style.color = '#2b7a4b';
+        }
+
+        saveWrongIdsToStorage(state.wrongIds);
+
+        if (state.mode === 'study' || state.mode === 'wrongOnly') {
+            const studied = getStudiedIdsFromStorage();
+            if (!studied.includes(q.id)) {
+                studied.push(q.id);
+                saveStudiedIdsToStorage(studied);
+            }
+        }
+
+        document.querySelectorAll('.opt-btn').forEach(b => b.classList.add('disabled'));
+        const checkBtn = document.getElementById('checkBtnStudy');
+        if (checkBtn) checkBtn.disabled = true;
+        const nextBtn = document.getElementById('nextBtnStudy');
+        if (nextBtn) nextBtn.disabled = false;
+
+        state.answeredCheck = true;
+    }
+
+    function handleNext() {
+        const qList = state.questions;
+        if (state.currentIndex + 1 < qList.length) {
+            state.currentIndex++;
+            renderQuestion(state.currentIndex);
+        } else {
+            showFinishScreen();
+        }
+    }
+
+    // ==============================================================
+    // Finish Screens
+    // ==============================================================
+    function showFinishScreen() {
+        const qList = state.questions;
+        const total = qList.length;
+        const wrongCount = state.sessionWrongIds.length;
+        const correctCount = total - wrongCount;
+
+        const storedWrong = getWrongIdsFromStorage();
+
+        let html = `
+            <div class="fade-in" style="background:#f7f5f0; border-radius:24px; padding:20px 16px; text-align:center;">
+                <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+                    <button class="home-btn-small" id="finishHomeBtn">🏠 Home</button>
+                </div>
+                <div style="font-size:40px;">🎉</div>
+                <h3 style="margin:6px 0 4px;">Round complete!</h3>
+                <div class="result-stats">
+                    <div class="stat-card"><div class="stat-number">${total}</div><div class="stat-label">Total</div></div>
+                    <div class="stat-card"><div class="stat-number">${correctCount}</div><div class="stat-label">Correct</div></div>
+                    <div class="stat-card"><div class="stat-number">${wrongCount}</div><div class="stat-label">Wrong</div></div>
+                </div>
+                <div style="font-size:14px; color:#4a5a6a; margin-bottom:12px;">
+                    ${wrongCount === 0 ? '🌟 Perfect! No wrong answers.' : `📝 You have ${wrongCount} wrong question(s) to review.`}
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                    <button class="btn btn-primary" id="finishFullRetry">🔄 Full Retry</button>
+                    ${storedWrong.length > 0 ? `<button class="btn btn-warning" id="finishWrongRetry">❌ Wrong Only</button>` : ''}
+                    <button class="btn btn-success" id="finishSelfTest">🎯 Self-Test</button>
+                </div>
+            </div>
+        `;
+        finishPanel.innerHTML = html;
+        finishPanel.classList.remove('hidden');
+        document.querySelector('.action-row').style.display = 'none';
+        optionsContainer.style.display = 'none';
+        feedbackArea.style.display = 'none';
+        qProgress.style.display = 'none';
+        modeLabel.style.display = 'none';
+        homeBtnQuestion.style.display = 'none';
+
+        document.getElementById('finishFullRetry').addEventListener('click', () => startFullRetry());
+        const wrongBtn = document.getElementById('finishWrongRetry');
+        if (wrongBtn) wrongBtn.addEventListener('click', () => startWrongOnly());
+        document.getElementById('finishSelfTest').addEventListener('click', () => openTestModal());
+        document.getElementById('finishHomeBtn').addEventListener('click', goHome);
+    }
+
+    // ==============================================================
+    // Test Results
+    // ==============================================================
+    function showTestResults() {
+        const qList = state.questions;
+        const total = qList.length;
+        let correct = 0;
+        let resultHtml = '';
+        const wrongQuestions = [];
+
+        qList.forEach((q, i) => {
+            const userAns = state.testUserAnswers[i];
+            const isCorrect = (userAns !== undefined && userAns !== -1 && userAns === q.answer);
+            if (isCorrect) {
+                correct++;
+            } else {
+                wrongQuestions.push(q);
+            }
+            const letter = (userAns !== undefined && userAns !== -1) ? ['A', 'B', 'C', 'D'][userAns] : '— (skipped)';
+            const correctLetter = ['A', 'B', 'C', 'D'][q.answer];
+            resultHtml += `
+                <div class="test-result-item ${isCorrect ? 'correct' : 'wrong'}">
+                    <span>${i+1}. ${q.verse}</span>
+                    <span>${isCorrect ? '✅' : '❌'} Your: ${letter} | Correct: ${correctLetter}</span>
+                </div>
+            `;
+        });
+
+        const wrongCount = total - correct;
+        let html = `
+            <div class="fade-in" style="background:#f7f5f0; border-radius:24px; padding:20px 16px; text-align:center;">
+                <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+                    <button class="home-btn-small" id="testHomeBtn">🏠 Home</button>
+                </div>
+                <div style="font-size:40px;">📊</div>
+                <h3 style="margin:6px 0 4px;">Test Complete!</h3>
+                <div class="result-stats">
+                    <div class="stat-card"><div class="stat-number">${total}</div><div class="stat-label">Total</div></div>
+                    <div class="stat-card"><div class="stat-number">${correct}</div><div class="stat-label">Correct</div></div>
+                    <div class="stat-card"><div class="stat-number">${wrongCount}</div><div class="stat-label">Wrong</div></div>
+                </div>
+                <div style="font-size:22px; font-weight:700; margin:8px 0;">
+                    ${Math.round(correct/total*100)}%
+                </div>
+                <div style="max-height:250px; overflow-y:auto; text-align:left; margin:12px 0; border-top:1px solid #ddd; padding-top:10px;">
+                    ${resultHtml}
+                </div>
+                ${wrongQuestions.length > 0 ? `
+                    <div style="background:#f8eaea; border-radius:16px; padding:12px; margin:10px 0; text-align:left;">
+                        <strong style="color:#b13e3e;">📝 Wrong Questions for Review:</strong>
+                        ${wrongQuestions.map(q => `<div style="font-size:13px; margin:4px 0;">• ${q.verse}: ${q.question}</div>`).join('')}
+                    </div>
+                ` : '<div style="color:#2b7a4b; font-weight:600;">🌟 Perfect score! No wrong answers.</div>'}
+                <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:12px;">
+                    <button class="btn btn-primary" id="testFullRetry">🔄 Full Retry (140)</button>
+                    <button class="btn btn-success" id="testAgain">🎯 Test Again (10)</button>
+                    ${wrongQuestions.length > 0 ? `<button class="btn btn-warning" id="testWrongReview">❌ Review Wrong</button>` : ''}
+                </div>
+            </div>
+        `;
+        finishPanel.innerHTML = html;
+        finishPanel.classList.remove('hidden');
+        document.querySelector('.action-row').style.display = 'none';
+        optionsContainer.style.display = 'none';
+        feedbackArea.style.display = 'none';
+        qProgress.style.display = 'none';
+        modeLabel.style.display = 'none';
+        homeBtnQuestion.style.display = 'none';
+
+        document.getElementById('testFullRetry').addEventListener('click', () => startFullRetry());
+        document.getElementById('testAgain').addEventListener('click', () => openTestModal());
+        document.getElementById('testHomeBtn').addEventListener('click', goHome);
+        const wrongReviewBtn = document.getElementById('testWrongReview');
+        if (wrongReviewBtn) {
+            wrongReviewBtn.addEventListener('click', () => {
+                wrongQuestions.forEach(q => {
+                    if (!state.wrongIds.includes(q.id)) {
+                        state.wrongIds.push(q.id);
+                    }
+                });
+                saveWrongIdsToStorage(state.wrongIds);
+                startWrongOnly();
+            });
+        }
+    }
+
+    // ==============================================================
+    // Modes
+    // ==============================================================
+    function startStudy() {
+        state.mode = 'study';
+        state.wrongIds = getWrongIdsFromStorage();
+        state.sessionWrongIds = [];
+        state.questions = [...allQuestions];
+        state.currentIndex = 0;
+        enterQuestionView('Study (140)');
+    }
+
+    function startFullRetry() {
+        state.mode = 'study';
+        state.wrongIds = getWrongIdsFromStorage();
+        state.sessionWrongIds = [];
+        state.questions = [...allQuestions];
+        state.currentIndex = 0;
+        enterQuestionView('Full Retry (140)');
+    }
+
+    function startWrongOnly() {
+        const wrongIds = getWrongIdsFromStorage();
+        if (wrongIds.length === 0) {
+            alert('🎉 No wrong questions! You got them all right.');
+            updateProgressSummary();
+            return;
+        }
+        state.mode = 'wrongOnly';
+        state.sessionWrongIds = [];
+        state.questions = getQuestionsByIds(wrongIds);
+        state.currentIndex = 0;
+        enterQuestionView(`Wrong Only (${wrongIds.length})`);
+    }
+
+    function startTest() {
+        const shuffled = shuffleArray([...allQuestions]);
+        state.testQuestions = shuffled.slice(0, TEST_COUNT);
+        state.testUserAnswers = [];
+        state.mode = 'test';
+        state.questions = state.testQuestions;
+        state.currentIndex = 0;
+        state.sessionWrongIds = [];
+        enterQuestionView('Self-Test (10)');
+    }
+
+    function enterQuestionView(label) {
+        finishPanel.classList.add('hidden');
+        document.querySelector('.action-row').style.display = 'flex';
+        optionsContainer.style.display = 'flex';
+        feedbackArea.style.display = 'block';
+        qProgress.style.display = 'inline-block';
+        modeLabel.style.display = 'inline';
+        modeLabel.textContent = label;
+        homeBtnQuestion.style.display = 'inline-block';
+
+        startScreen.classList.add('hidden');
+        questionView.classList.remove('hidden');
+        renderQuestion(0);
+    }
+
+    function goHome() {
+        startScreen.classList.remove('hidden');
+        questionView.classList.add('hidden');
+        updateProgressSummary();
+        state.questions = [];
+        state.currentIndex = 0;
+        state.sessionWrongIds = [];
+        finishPanel.classList.add('hidden');
+        document.querySelector('.action-row').style.display = 'flex';
+        optionsContainer.style.display = 'flex';
+        feedbackArea.style.display = 'block';
+        qProgress.style.display = 'inline-block';
+        modeLabel.style.display = 'inline';
+        homeBtnQuestion.style.display = 'inline-block';
+    }
+
+    // ==============================================================
+    // Test Modal
+    // ==============================================================
+    function openTestModal() {
+        testModal.classList.remove('hidden');
+    }
+
+    testStartBtn.addEventListener('click', () => {
+        testModal.classList.add('hidden');
+        startTest();
+    });
+
+    testCancelBtn.addEventListener('click', () => {
+        testModal.classList.add('hidden');
+    });
+
+    // ==============================================================
+    // Event bindings
+    // ==============================================================
+    startStudyBtn.addEventListener('click', startStudy);
+    startTestBtn.addEventListener('click', openTestModal);
+    resumeWrongBtn.addEventListener('click', startWrongOnly);
+    fullRetryBtn.addEventListener('click', startFullRetry);
+    homeBtnQuestion.addEventListener('click', goHome);
+    resetBtn.addEventListener('click', resetAllProgress);
+
+    // ==============================================================
+    // Init
+    // ==============================================================
+    updateProgressSummary();
+    console.log('📖 John Week 2 App (140Q) with expiry date 2026-09-29. Total questions:', TOTAL);
+</script>
+</body>
+</html>
